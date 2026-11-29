@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="img/hero-1600.webp" imagesrcset="img/hero-1000.webp 1000w, img/hero-1600.webp 1600w, img/hero-2400.webp 2400w" imagesizes="100vw" media="(min-width: 960px)">
   <link rel="preload" as="image" href="img/hero-phone.webp" media="(max-width: 959px)">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <script>document.documentElement.classList.replace('no-js','js');</script>
 </head>
 <body>
@@ -22,18 +22,18 @@
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
   <header class="nav" id="top">
-    <div class="nav__bar">
     <a class="nav__logo" href="#top" aria-label="Hairforce #1 – zur Startseite">
       <img src="img/logo.svg?v=3" alt="Hairforce #1 – Beauty &amp; Barbershop" width="200" height="46">
     </a>
-    <nav class="nav__links" aria-label="Hauptnavigation">
+    <div class="nav__bar">
+      <nav class="nav__links" aria-label="Hauptnavigation">
       <a href="#team">Team</a>
       <a href="#projekte">Projekte</a>
       <a href="#kontakt">Öffnungszeiten</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
+      <a class="btn btn--ink btn--sm nav__cta" data-wa href="#kontakt"><svg class="wa-ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp</a>
     </div>
-    <a class="btn btn--ink btn--sm nav__cta" data-wa href="#kontakt"><svg class="wa-ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp</a>
   </header>
 
   <main id="inhalt">
