@@ -6,7 +6,7 @@
 
   // ---- Contact details (fill in when the shop sends them) ----
   var WHATSAPP = '';   // e.g. '491701234567' (country code, no +, no spaces)
-  var PHONE = '';      // e.g. '+492361123456'
+  var PHONE = '+4923629685163';
   var WA_TEXT = 'Hallo Hairforce #1, ich hätte gern einen Termin.';
 
   if (WHATSAPP) {
@@ -18,6 +18,12 @@
   if (PHONE) {
     document.querySelectorAll('[data-tel]').forEach(function (a) { a.href = 'tel:' + PHONE; });
   }
+
+  // ---- Opening hours: mark today ----
+  var today = String(new Date().getDay());
+  document.querySelectorAll('.hours [data-day]').forEach(function (row) {
+    if (row.getAttribute('data-day').split(' ').indexOf(today) > -1) row.classList.add('is-today');
+  });
 
   var root = document.documentElement;
 
