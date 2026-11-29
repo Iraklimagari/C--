@@ -79,7 +79,10 @@
   var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count], [data-stars]'));
   function fmt(v, d) { return v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function paint(el, v) {
-    if (el.hasAttribute('data-stars')) el.style.setProperty('--fill', String(v / 5 * 100));
+    if (el.hasAttribute('data-stars')) {
+      var f = el.querySelector('.rating__fill');            // clip the fill layer itself: composite-only, no layout
+      if (f) f.style.clipPath = 'inset(0 ' + Math.max(0, 100 - v / 5 * 100).toFixed(2) + '% 0 0)';
+    }
     else el.textContent = fmt(v, +(el.getAttribute('data-decimals') || 0));
   }
   function target(el) { return parseFloat(el.getAttribute('data-count') || el.getAttribute('data-stars')); }

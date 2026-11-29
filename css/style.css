@@ -4,6 +4,8 @@
 
 @font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Instrument Serif"; src: url("../fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+/* Syncopate Bold (SIL Open Font License): wide, heavy capitals with a sci-fi title-card feel */
+@font-face { font-family: "Syncopate"; src: url("../fonts/syncopate-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 
@@ -25,6 +27,7 @@
   --green: #7FD08A;
 
   --serif: "Instrument Serif", "Times New Roman", serif;
+  --space: "Syncopate", "Arial Black", sans-serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -149,12 +152,12 @@ ul { padding: 0; list-style: none; }
 .nav__toggle-bars::before, .nav__toggle-bars::after {
   content: ""; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px;
   background: currentColor;
-  transition: transform 260ms var(--ease-out), top 200ms var(--ease-out);
+  transition: transform 260ms var(--ease-out);
 }
 .nav__toggle-bars::before { top: 0; }
 .nav__toggle-bars::after { top: 10px; }
-.nav__toggle-bars.is-x::before { top: 5px; transform: rotate(45deg); }
-.nav__toggle-bars.is-x::after { top: 5px; transform: rotate(-45deg); }
+.nav__toggle-bars.is-x::before { transform: translateY(5px) rotate(45deg); }
+.nav__toggle-bars.is-x::after { transform: translateY(-5px) rotate(-45deg); }
 
 .menu {
   position: fixed; inset: 0; z-index: 60;
@@ -203,15 +206,21 @@ body.menu-open { overflow: hidden; }
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
 .hero__media img { object-fit: cover; object-position: 30% 50%; }
+/* Text block pinned to the right edge (not floating mid-screen on big monitors).
+   Its width grows with the screen but is capped, so on 24"/27" it sits in the right corner. */
 .hero__copy {
   position: absolute; z-index: 2;
-  left: 53.5%; right: var(--gutter); top: 50%;
-  transform: translateY(-44%);
-  max-width: 620px;
+  left: auto; right: var(--gutter); top: 52%;
+  transform: translateY(-50%);
+  width: clamp(470px, 44vw, 820px);
 }
-.hero__title { margin-top: 16px; font: 400 clamp(56px, 6vw, 92px)/1 var(--serif); letter-spacing: -.012em; }
+.hero__title {
+  margin-top: 18px;
+  font: 700 clamp(28px, 2.85vw, 50px)/1.14 var(--space);
+  letter-spacing: .01em; text-transform: uppercase;
+}
 .hero__title > span, .hero__title > em { display: block; }
-.hero__title em { color: var(--ox); }
+.hero__title em { font-style: normal; color: var(--ox); }
 .hero__sub { margin-top: 24px; max-width: 30em; font-size: 18px; line-height: 1.5; color: #2B2624; }
 .hero__actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 /* Google rating badge – numbers count up, stars fill with the score */
@@ -239,7 +248,7 @@ body.menu-open { overflow: hidden; }
 .rating__stars { position: relative; display: block; width: 104px; height: 19px; }
 .rating__base, .rating__fill { position: absolute; inset: 0; display: flex; gap: 2px; }
 .rating__base svg { fill: rgba(107,30,36,.18); }
-.rating__fill { overflow: hidden; width: calc(var(--fill, 98) * 1%); }
+.rating__fill { clip-path: inset(0 2% 0 0); }
 .rating__fill svg { fill: var(--ox); }
 .rating__stars svg { width: 19px; height: 19px; flex: none; }
 .rating__count { font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; }
@@ -431,6 +440,25 @@ body.menu-open { overflow: hidden; }
   100% { opacity: 1; transform: rotate(var(--rot)); }
 }
 
+/* ---------- Large monitors (24" / 27"): scale the hero up so it doesn't shrink into the corner ---------- */
+@media (min-width: 1800px) {
+  .nav__logo img { width: 180px; }
+  .nav__links a { font-size: 14.5px; }
+  .nav__bar { padding: 5px 5px 5px 22px; gap: 24px; }
+  .nav__cta { min-height: 42px; font-size: 14.5px; }
+  .hero__copy { width: min(46vw, 1040px); }
+  .eyebrow { font-size: 13px; }
+  .hero__title { font-size: clamp(50px, 2.85vw, 64px); }
+  .hero__sub { font-size: 20px; max-width: 34em; }
+  .hero__actions .btn { min-height: 52px; padding: 0 24px; font-size: 16px; }
+  .rating { padding: 12px 24px 12px 18px; gap: 16px; }
+  .rating__score { font-size: 60px; }
+  .rating__stars { width: 124px; height: 22px; }
+  .rating__stars svg { width: 22px; height: 22px; }
+  .rating__count { font-size: 15px; }
+  .rating__count strong { font-size: 17px; }
+}
+
 /* ---------- Tablet & phone ---------- */
 @media (max-width: 999px) {
   .nav { left: 12px; right: 12px; top: 10px; }
@@ -449,9 +477,9 @@ body.menu-open { overflow: hidden; }
   }
   .hero__copy {
     position: relative; left: auto; right: auto; top: auto; transform: none;
-    max-width: none; padding: 6px var(--gutter) 48px; margin-top: -32px;
+    width: auto; padding: 6px var(--gutter) 48px; margin-top: -32px;
   }
-  .hero__title { font-size: clamp(46px, 12.4vw, 76px); }
+  .hero__title { font-size: clamp(27px, 7.6vw, 48px); line-height: 1.18; }
   .hero__sub { font-size: 17px; }
 
   .team__grid { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
