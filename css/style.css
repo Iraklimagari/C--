@@ -434,7 +434,8 @@ body.menu-open { overflow: hidden; }
 /* ---------- Tablet & phone ---------- */
 @media (max-width: 999px) {
   .nav { left: 12px; right: 12px; top: 10px; }
-  .nav__bar { padding: 4px; }
+  .nav__bar { padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }   /* phone: just the menu icon, no white bar */
+  .nav__toggle { margin-right: -6px; }
   .nav__cta { display: none; }          /* phone: menu instead of the WhatsApp button */
   .nav__toggle { display: grid; }
   .nav__links { display: none; }
