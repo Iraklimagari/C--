@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="img/hero-1600.webp" imagesrcset="img/hero-1000.webp 1000w, img/hero-1600.webp 1600w, img/hero-2400.webp 2400w" imagesizes="100vw" media="(min-width: 960px)">
   <link rel="preload" as="image" href="img/hero-phone.webp" media="(max-width: 959px)">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 
   <script type="application/ld+json">
   {
@@ -56,8 +56,30 @@
       <a href="#kontakt">Kontakt</a>
     </nav>
       <a class="btn btn--ink btn--sm nav__cta" data-wa href="#kontakt"><svg class="wa-ic" aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>WhatsApp</a>
+      <button class="nav__toggle" type="button" data-menu-open aria-expanded="false" aria-controls="menu" aria-label="Menü öffnen">
+        <span class="nav__toggle-bars" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
+
+  <!-- Phone menu (like NAHLIO): full-screen dark panel -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menü" hidden>
+    <div class="menu__top">
+      <a class="menu__logo" href="#top" data-menu-link><img src="img/logo-light.svg?v=3" alt="Hairforce #1 – Beauty &amp; Barbershop" width="150" height="35"></a>
+      <button class="menu__close" type="button" data-menu-close aria-label="Menü schließen"><span class="nav__toggle-bars is-x" aria-hidden="true"></span></button>
+    </div>
+    <nav class="menu__links" aria-label="Hauptnavigation">
+      <a href="#team" data-menu-link>Team</a>
+      <a href="#projekte" data-menu-link>Projekte</a>
+      <a href="#kontakt" data-menu-link>Öffnungszeiten</a>
+      <a href="#kontakt" data-menu-link>Kontakt</a>
+    </nav>
+    <div class="menu__cta">
+      <a class="btn btn--cream" data-wa data-menu-link href="#kontakt">Termin per WhatsApp</a>
+      <a class="btn btn--line-light" data-tel href="tel:+4923629685163">Anrufen · 02362 9685163</a>
+    </div>
+    <p class="menu__info">Di – Fr 09:00 – 18:00 · Sa 09:00 – 15:00<br>Im Harsewinkel 9, 46284 Dorsten-Hervest</p>
+  </div>
 
   <main id="inhalt">
     <!-- HERO -->
@@ -215,6 +237,6 @@
     </nav>
   </footer>
 
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>

@@ -27,6 +27,42 @@
 
   var root = document.documentElement;
 
+  // ---- Phone menu (like NAHLIO): open, close, Escape, focus stays inside ----
+  var menu = document.getElementById('menu');
+  var openBtn = document.querySelector('[data-menu-open]');
+  if (menu && openBtn) {
+    var setMenu = function (open) {
+      menu.hidden = !open;
+      openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.body.classList.toggle('menu-open', open);
+      if (open) { var f = menu.querySelector('.menu__links a'); if (f) f.focus({ preventScroll: true }); }
+      else openBtn.focus({ preventScroll: true });
+    };
+    openBtn.addEventListener('click', function () { setMenu(true); });
+    menu.querySelector('[data-menu-close]').addEventListener('click', function () { setMenu(false); });
+    menu.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-menu-link]');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      menu.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('menu-open');
+      if (href.charAt(0) === '#') {                 // jump after the page can scroll again
+        e.preventDefault();
+        var t = document.querySelector(href);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') { setMenu(false); return; }
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.slice.call(menu.querySelectorAll('a[href], button'));
+      var i = f.indexOf(document.activeElement);
+      var to = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 ? 0 : i + 1);
+      e.preventDefault(); f[to].focus();
+    });
+    window.matchMedia('(min-width: 1000px)').addEventListener('change', function (mq) { if (mq.matches && !menu.hidden) setMenu(false); });
+  }
+
   // ---- Hero entrance ----
   var heroImg = document.querySelector('.hero__media img');
   var started = false;
