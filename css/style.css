@@ -103,18 +103,23 @@ ul { padding: 0; list-style: none; }
    Compact floating bar in the off-white of the wall shelf in the hero photo,
    with the shelf's soft rounded corners. */
 .nav {
-  --shelf: 236 234 229;                 /* #ECEAE5 – lit side of the shelf */
   position: absolute; z-index: 10;
   top: clamp(10px, 1.4vw, 18px); left: var(--gutter); right: var(--gutter);
-  display: flex; align-items: center; gap: 28px;
-  padding: 7px 7px 7px 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.nav__bar {
+  --shelf: 236 234 229;                 /* #ECEAE5 – lit side of the shelf */
+  display: flex; align-items: center; gap: 34px;
+  min-height: 54px;
+  padding: 7px 22px 7px 18px;
   border-radius: 14px;
   background: rgb(var(--shelf) / .88);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
           backdrop-filter: blur(14px) saturate(1.2);
   box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 10px 30px -14px rgba(40,52,64,.45), 0 0 0 1px rgba(30,26,25,.06);
 }
-.nav__logo { display: block; margin-right: auto; }
+.nav__logo { display: block; }
+.nav__cta { min-height: 46px; padding: 0 18px; border-radius: 12px; box-shadow: 0 10px 30px -14px rgba(40,52,64,.55); }
 .nav__logo img { width: clamp(124px, 10.5vw, 150px); height: auto; }
 .nav__links { display: flex; gap: 26px; }
 .nav__links a {
@@ -295,7 +300,9 @@ ul { padding: 0; list-style: none; }
 
 /* ---------- Tablet & phone ---------- */
 @media (max-width: 999px) {
-  .nav { gap: 16px; left: 12px; right: 12px; top: 10px; padding-left: 14px; }
+  .nav { left: 12px; right: 12px; top: 10px; }
+  .nav__bar { padding: 7px 14px; min-height: 50px; }
+  .nav__cta { min-height: 44px; }
   .nav__links { display: none; }
 
   .hero { height: auto; display: flex; flex-direction: column; padding-top: 72px; }
