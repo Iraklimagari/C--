@@ -96,7 +96,11 @@ ul { padding: 0; list-style: none; }
   .btn--line:hover { background: var(--ink); color: var(--cream); }
   .btn--line-light:hover { background: var(--cream); color: var(--ox); border-color: var(--cream); }
 }
-.wa-ic { width: 18px; height: 18px; flex: none; fill: #25D366; margin-left: -2px; }
+/* WhatsApp logo: black / white at rest, WhatsApp green when the button is pointed at, focused or pressed */
+.wa-ic { width: 18px; height: 18px; flex: none; fill: currentColor; margin-left: -2px; transition: fill 200ms ease; }
+.btn--cream .wa-ic { fill: var(--ink); }
+.btn:focus-visible .wa-ic, .btn:active .wa-ic { fill: #25D366; }
+@media (hover: hover) and (pointer: fine) { .btn:hover .wa-ic { fill: #25D366; } }
 .btn--sm .wa-ic { width: 17px; height: 17px; }
 
 /* ---------- Navigation ----------
